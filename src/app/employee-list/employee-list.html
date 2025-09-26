@@ -1,0 +1,54 @@
+<div class="container">
+  <h2>Employee List</h2>
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <input type="text" [(ngModel)]="searchText" class="form-control" placeholder="Search by name" />
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary" (click)="onSearch()">Search</button>
+    </div>
+    <div class="col-md-3">
+      <select [(ngModel)]="sortField" class="form-select">
+        <option value="firstName">First Name</option>
+        <option value="lastName">Last Name</option>
+        <option value="joinedOn">Joined On</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select [(ngModel)]="sortDirection" class="form-select">
+        <option value="asc">Ascending</option>
+        <option value="desc">Descending</option>
+      </select>
+    </div>
+    <div class="col-md-1">
+      <button class="btn btn-secondary" (click)="onSort()">Sort</button>
+    </div>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email Id</th>
+        <th>Joined On</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let employee of employees">
+        <td>{{ employee.firstName }}</td>
+        <td>{{ employee.lastName }}</td>
+        <td>{{ employee.emailId }}</td>
+        <td>{{ employee.joinedOn }}</td>
+        <td>{{ employee.status }}</td>
+        <td>
+          <button (click)="updateEmployee(employee.id)" class="btn btn-info">Update</button>
+          <button (click)="deleteEmployee(employee.id)" class="btn btn-danger">Delete</button>
+          <button (click)="employeeDetails(employee.id)" class="btn btn-info">View</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
